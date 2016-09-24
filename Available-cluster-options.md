@@ -21,15 +21,15 @@ ok = erlcass:set_cluster_options([
 
 ##### contact_points (Mandatory)
 
-Example : {contact_points, <<"172.17.3.129">>}
+Example : `{contact_points, <<"172.17.3.129">>}`
 
-Sets/Appends contact points. The first call sets the contact points and any subsequent calls appends additional contact points.
-Passing an empty string will clear the contact points. White space is striped from the contact points.
-Accepted values: <<"127.0.0.1">> <<"127.0.0.1,127.0.0.2">>, <<"server1.domain.com">>
+Sets/Appends contact points. The first call sets the contact points and any subsequent calls appends additional contact points. Passing an empty string will clear the contact points. White space is striped from the contact points.
+
+Accepted values: `<<"127.0.0.1">>`,  `<<"127.0.0.1,127.0.0.2">>` or `<<"server1.domain.com">>`
 
 ##### port
 
-Example: {port, 9042}
+Example: `{port, 9042}`
 
 Sets the port.
 
