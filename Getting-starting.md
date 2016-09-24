@@ -1,4 +1,4 @@
-*Usually the `rebar` script will install for you all dependencies on `Cent OS`, `Ubuntu` and `Mac OS`. So you can skip this section.*
+Usually the `rebar` or `rebar3` will install for you all dependencies on Cent OS, Ubuntu and Mac OS. You can skip this section in case you didn't received any error at compiling.
 
 This dependencies are required to compile the Datastax c++ driver. More details [here][1].
 
