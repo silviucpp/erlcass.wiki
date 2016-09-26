@@ -1,5 +1,3 @@
-### Todo List:
-
 - Add support for multiple sessions
 - Add support for pagination,
 - Add support for UDT
