@@ -6,4 +6,8 @@ Welcome to the ErlCass wiki!
 
 [[Data types]]
 
+[Changelog][1]
+
 [[Todo list]]
+
+[1]:https://github.com/silviucpp/erlcass/blob/master/CHANGELOG.md
