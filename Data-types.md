@@ -24,5 +24,6 @@ varint                     | binary                                       | <<"1
 timeuuid                   | binary                                       | <<"076a46c0-0ad7-11e5-b314-3d7bf89b87a1">>
 inet                       | binary                                       | <<"127.0.0.1">>
 tuple                      | erlang tuple                                 | {<<"aaa">>, 1}
+udt                        | proplist                                     | [{<<"key">>, <<"value">>}] 
 
 In order to generate a uuid v4 you can use `erlcass_uuid:gen_random()` for uuid v1 you can use `erlcass_uuid:gen_time()`.
