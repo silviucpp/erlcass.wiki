@@ -29,7 +29,7 @@ The cluster options can be set inside your `app.config` file under the `cluster_
 
 ### Available options:
 
-##### contact_points (Mandatory)
+#### contact_points (Mandatory)
 
 Example : `{contact_points, <<"172.17.3.129">>}`
 
@@ -37,7 +37,7 @@ Sets/Appends contact points. The first call sets the contact points and any subs
 
 Accepted values: `<<"127.0.0.1">>`,  `<<"127.0.0.1,127.0.0.2">>` or `<<"server1.domain.com">>`
 
-##### port
+#### port
 
 Example: `{port, 9042}`
 
@@ -45,7 +45,7 @@ Sets the port.
 
 Default: 9042
 
-##### ssl
+#### ssl
 
 Example:
 
@@ -63,7 +63,7 @@ Sets the SSL context and enables SSL.
 
 Default: None
 
-###### Params:
+##### Params:
 
 ```erlang
 {ssl, [
@@ -96,7 +96,7 @@ You can use also a combination like : `?CASS_SSL_VERIFY_PEER_CERT bor ?CASS_SSL_
 
 Default: `CASS_SSL_VERIFY_PEER_CERT`
 
-##### protocol_version
+#### protocol_version
 
 Example: `{protocol_version, 2}`
 
@@ -104,7 +104,7 @@ Sets the protocol version. This will automatically downgrade to the lowest proto
 
 Default: 4
 
-##### number_threads_io
+#### number_threads_io
 
 Example: `{number_threads_io, 1}`
 
@@ -112,7 +112,7 @@ Sets the number of IO threads. This is the number of threads that will handle qu
 
 Default: 1
 
-##### queue_size_io
+#### queue_size_io
 
 Example: `{queue_size_io, 8192}`
 
@@ -120,7 +120,7 @@ Sets the size of the the fixed size queue that stores pending requests.
 
 Default: 8192
 
-##### queue_size_event
+#### queue_size_event
 
 Example: `{queue_size_event, 8192}`
 
@@ -128,7 +128,7 @@ Sets the size of the the fixed size queue that stores events.
 
 Default: 8192
 
-##### core_connections_host
+#### core_connections_host
 
 Example: `{core_connections_host, 1}`
 
@@ -136,7 +136,7 @@ Sets the number of connections made to each server in each IO thread.
 
 Default: 1
 
-##### max_connections_host
+#### max_connections_host
 
 Example: `{max_connections_host, 2}`
 
@@ -144,7 +144,7 @@ Sets the maximum number of connections made to each server in each IO thread.
 
 Default: 2
 
-##### reconnect_wait_time
+#### reconnect_wait_time
 
 Example: `{reconnect_wait_time, 2000}`
 
@@ -152,7 +152,7 @@ Sets the amount of time to wait before attempting to reconnect.
 
 Default: 2000 milliseconds
 
-##### max_concurrent_creation
+#### max_concurrent_creation
 
 Example: `{max_concurrent_creation, 1}`
 
@@ -161,7 +161,7 @@ Connections are created when the current connections are unable to keep up with 
 
 Default: 1
 
-##### max_requests_threshold
+#### max_requests_threshold
 
 Example: `{max_requests_threshold, 100}`
 
@@ -170,7 +170,7 @@ The number of new connections created will not exceed max_connections_host.
 
 Default: 100
 
-##### requests_per_flush
+#### requests_per_flush
 
 Example: `{requests_per_flush, 128}`
 
@@ -178,7 +178,7 @@ Sets the maximum number of requests processed by an IO worker per flush.
 
 Default: 128
 
-##### write_bytes_high_watermark
+#### write_bytes_high_watermark
 
 Example: `{write_bytes_high_watermark, 65536}`
 
@@ -187,7 +187,7 @@ Disables writes to a connection if the number of bytes queued exceed this value.
 
 Default: 64 KB
 
-##### write_bytes_low_watermark
+#### write_bytes_low_watermark
 
 Example: `{write_bytes_low_watermark, 32768}`
 
@@ -196,7 +196,7 @@ After exceeding high water mark bytes, writes will only resume once the number o
 
 Default: 32 KB
 
-##### pending_requests_high_watermark
+#### pending_requests_high_watermark
 
 Example: `{pending_requests_high_watermark, 256}`
 
@@ -206,7 +206,7 @@ Disables writes to a host on an IO worker if the number of requests queued excee
 Default: 256
 
 
-##### pending_requests_low_watermark
+#### pending_requests_low_watermark
 
 Example: `{pending_requests_low_watermark, 128}`
 
@@ -215,7 +215,7 @@ After exceeding high water mark requests, writes to a host will only resume once
 
 Default: 128
 
-##### connect_timeout
+#### connect_timeout
 
 Example: `{connect_timeout, 5000}`
 
@@ -223,7 +223,7 @@ Sets the timeout for connecting to a node.
 
 Default: 5000 milliseconds
 
-##### heartbeat_interval
+#### heartbeat_interval
 
 Example: {heartbeat_interval, 30}
 
@@ -232,7 +232,7 @@ This is useful for preventing intermediate network devices from dropping connect
 
 Default: 30 seconds
 
-##### idle_timeout
+#### idle_timeout
 
 Example: `{idle_timeout, 60}`
 
@@ -240,7 +240,7 @@ Sets the amount of time a connection is allowed to be without a successful heart
 
 Default: 60 seconds
 
-##### request_timeout
+#### request_timeout
 
 Example: `{request_timeout, 12000}`
 
@@ -248,33 +248,33 @@ Sets the timeout for waiting for a response from a node.
 
 Default: 12000 milliseconds
 
-##### credentials
+#### credentials
 
 Example: `{credentials, {<<"username">>, <<"password">>}}`
 
 Sets credentials for plain text authentication.
 
-##### load_balance_round_robin
+#### load_balance_round_robin
 
 Example: `{load_balance_round_robin, true}`
 
 Configures the cluster to use round-robin load balancing.
 The driver discovers all nodes in a cluster and cycles through them per request. All are considered 'local'.
 
-##### load_balance_dc_aware
+#### load_balance_dc_aware
 
 Example: `{load_balance_dc_aware, {"dc_name", 2, true}}`
 
 Configures the cluster to use DC-aware load balancing.
 For each query, all live nodes in a primary 'local' DC are tried first, followed by any node from other DCs.
 
-###### Note:
+##### Note:
 
 This is the default, and does not need to be called unless switching an existing from another policy or changing settings.
 Without further configuration, a default local_dc is chosen from the first connected contact point, and no remote hosts are considered in query plans.
 If relying on this mechanism, be sure to use only contact points from the local DC.
 
-###### Params:
+##### Params:
 
 `{load_balance_dc_aware, {LocalDc, UsedHostsPerRemoteDc, AllowRemoteDcsForLocalCl}}`*
 
@@ -282,7 +282,7 @@ If relying on this mechanism, be sure to use only contact points from the local 
 - `UsedHostsPerRemoteDc` - The number of host used in each remote DC if no hosts are available in the local dc
 - `AllowRemoteDcsForLocalCl` - Allows remote hosts to be used if no local dc hosts are available and the consistency level is `LOCAL_ONE` or `LOCAL_QUORUM`
 
-##### token_aware_routing
+#### token_aware_routing
 
 Example: `{token_aware_routing, true}`
 
@@ -302,7 +302,7 @@ Configures the cluster to use latency-aware request routing, or not.
 This routing policy is a top-level routing policy.
 It uses the base routing policy to determine locality (dc-aware) and/or placement (token-aware) before considering the latency.
 
-###### Params:
+##### Params:
 
 `{Enabled, {ExclusionThreshold, ScaleMs, RetryPeriodMs, UpdateRateMs, MinMeasured}}`
 
@@ -315,9 +315,9 @@ It uses the base routing policy to determine locality (dc-aware) and/or placemen
 
 Defaults: {false, {2.0, 100, 10000, 100 , 50}}
 
-###### Note: In case you use only true false atom the tuning settings will not change.
+##### Note: In case you use only true false atom the tuning settings will not change.
 
-##### tcp_nodelay
+#### tcp_nodelay
 
 Example: `{tcp_nodelay, false}`
 
@@ -325,7 +325,7 @@ Enable/Disable Nagel's algorithm on connections.
 
 Default: true (disabled).
 
-##### tcp_keepalive
+#### tcp_keepalive
 
 Example: `{tcp_keepalive, {true, 60}}`
 
@@ -333,10 +333,54 @@ Enable/Disable TCP keep-alive
 
 Default: `false` (disabled).
 
-##### default_consistency_level
+#### default_consistency_level
 
 Example: `{default_consistency_level, ?CASS_CONSISTENCY_LOCAL_QUORUM}`
 
 Set the default consistency level
 
 Default: `?CASS_CONSISTENCY_LOCAL_QUORUM`
+
+#### retry_policy (erlcass >= 3.0)
+
+Example: `{retry_policy, {default, false}}`
+
+Retry polices allow the driver to automatically handle server-side failures when Cassandra is unable to fulfill the consistency requirement of a request.
+
+Important: Retry policies do not handle client-side failures such as client-side timeouts or client-side connection issues. In these cases application code must handle the failure and retry the request. The driver will automatically recover requests that haven’t been written, but once a request is written the driver will return an error for in-flight requests and will not try to automatically recover. This is done because not all operations are idempotent and the driver is unable to distinguish which requests can automatically retried without side effect. It’s up to application code to make this distinction.
+
+By default, the driver uses the `default` retry policy for all requests unless it is overridden.
+
+Supported values:
+
+##### default
+
+This policy retries queries in the following cases:
+- On a read timeout, if enough replicas replied but data was not received.
+- On a write timeout, if a timeout occurs while writing the distributed batch log
+- On unavailable, it will move to the next host
+
+In all other cases the error will be returned. This policy always uses the query's original consistency level.
+
+##### downgrading_consistency
+
+This policy may attempt to retry requests with a lower consistency level. Using this policy can break consistency guarantees.
+
+This policy will retry in the same scenarios as the default policy, but it will also retry in the following cases:
+
+- On a read timeout, if some replicas responded but is lower than required by the current consistency level then retry with a lower consistency level.
+- On a write timeout, Retry unlogged batches at a lower consistency level if at least one replica responded. For single queries and batch if any replicas responded then consider the request successful and swallow the error.
+- On unavailable, retry at a lower consistency if at lease one replica responded.
+
+The goal of this policy is to attempt to save a request if there's any chance of success. A writes succeeds as long as there's a single copy persisted and a read will succeed if there's some data available even if it increases the risk of reading stale data.
+
+##### fallthrough
+
+This policy never retries or ignores a server-side failure. The error is always returned.
+
+##### Logging retry policy
+
+In order to log the retry decision of the picked policy using `info` level you can specify the policy as a 
+tuple of `{Policy::atom(), Logging :: boolean()}`. 
+
+By default the logging is turned off.
