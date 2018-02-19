@@ -13,7 +13,6 @@ The cluster options can be set inside your `app.config` file under the `cluster_
         {number_threads_io, 4},
         {queue_size_io, 128000},
         {max_connections_host, 5},
-        {pending_requests_high_watermark, 128000},
         {tcp_nodelay, true},
         {tcp_keepalive, {true, 1800}},
         {default_consistency_level, 6}
@@ -175,43 +174,6 @@ Default: 100
 Example: `{requests_per_flush, 128}`
 
 Sets the maximum number of requests processed by an IO worker per flush.
-
-Default: 128
-
-#### write_bytes_high_watermark
-
-Example: `{write_bytes_high_watermark, 65536}`
-
-Sets the high water mark for the number of bytes outstanding on a connection.
-Disables writes to a connection if the number of bytes queued exceed this value.
-
-Default: 64 KB
-
-#### write_bytes_low_watermark
-
-Example: `{write_bytes_low_watermark, 32768}`
-
-Sets the low water mark for number of bytes outstanding on a connection.
-After exceeding high water mark bytes, writes will only resume once the number of bytes fall below this value.
-
-Default: 32 KB
-
-#### pending_requests_high_watermark
-
-Example: `{pending_requests_high_watermark, 256}`
-
-Sets the high water mark for the number of requests queued waiting for a connection in a connection pool.
-Disables writes to a host on an IO worker if the number of requests queued exceed this value.
-
-Default: 256
-
-
-#### pending_requests_low_watermark
-
-Example: `{pending_requests_low_watermark, 128}`
-
-Sets the low water mark for the number of requests queued waiting for a connection in a connection pool.
-After exceeding high water mark requests, writes to a host will only resume once the number of requests fall below this value.
 
 Default: 128
 
