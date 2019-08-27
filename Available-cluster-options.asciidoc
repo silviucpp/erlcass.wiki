@@ -12,7 +12,6 @@ The cluster options can be set inside your `app.config` file under the `cluster_
         {token_aware_routing, true},
         {number_threads_io, 4},
         {queue_size_io, 128000},
-        {max_connections_host, 5},
         {tcp_nodelay, true},
         {tcp_keepalive, {true, 1800}},
         {default_consistency_level, 6}
@@ -176,6 +175,33 @@ Example: `{requests_per_flush, 128}`
 Sets the maximum number of requests processed by an IO worker per flush.
 
 Default: 128
+
+#### constant_reconnect (available starting v3.2.5)
+
+Example: `{constant_reconnect, 0}`
+
+Configures the cluster to use a reconnection policy that waits a constant time between each reconnection attempt.
+Time is specified in milliseconds. Use 0 to perform a reconnection immediately.
+
+#### exponential_reconnect (available starting v3.2.5)
+
+Example: `{exponential_reconnect, {2000, 60000}}`
+
+Configures the cluster to use a reconnection policy that waits exponentially longer between each reconnection attempt; 
+however will maintain a constant delay once the maximum delay is reached.
+
+##### Note: 
+
+A random amount of jitter (+/- 15%) will be added to the pure exponential delay value. 
+This helps to prevent situations where multiple connections are in the reconnection process at exactly the same time. 
+The jitter will never cause the delay to be less than the base delay, or more than the max delay.
+
+##### Params:
+
+`{exponential_reconnect, {BaseDelayMs, MaxDelayMs}}`*
+
+- `BaseDelayMs` - The base delay (in milliseconds) to use for scheduling reconnection attempts. (default: 2000)
+- `MaxDelayMs` - The maximum delay to wait between two reconnection attempts. (default: 60000)
 
 #### connect_timeout
 
