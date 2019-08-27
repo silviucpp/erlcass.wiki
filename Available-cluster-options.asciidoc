@@ -119,7 +119,7 @@ Sets the size of the the fixed size queue that stores pending requests.
 
 Default: 8192
 
-#### queue_size_event
+#### queue_size_event (Removed starting v3.2.5)
 
 Example: `{queue_size_event, 8192}`
 
@@ -135,7 +135,7 @@ Sets the number of connections made to each server in each IO thread.
 
 Default: 1
 
-#### max_connections_host
+#### max_connections_host (Removed starting v3.2.5)
 
 Example: `{max_connections_host, 2}`
 
@@ -143,7 +143,7 @@ Sets the maximum number of connections made to each server in each IO thread.
 
 Default: 2
 
-#### reconnect_wait_time
+#### reconnect_wait_time (Removed starting v3.2.5)
 
 Example: `{reconnect_wait_time, 2000}`
 
@@ -151,7 +151,7 @@ Sets the amount of time to wait before attempting to reconnect.
 
 Default: 2000 milliseconds
 
-#### max_concurrent_creation
+#### max_concurrent_creation (Removed starting v3.2.5)
 
 Example: `{max_concurrent_creation, 1}`
 
@@ -160,7 +160,7 @@ Connections are created when the current connections are unable to keep up with 
 
 Default: 1
 
-#### max_requests_threshold
+#### max_requests_threshold (Removed starting v3.2.5)
 
 Example: `{max_requests_threshold, 100}`
 
@@ -169,7 +169,7 @@ The number of new connections created will not exceed max_connections_host.
 
 Default: 100
 
-#### requests_per_flush
+#### requests_per_flush (Removed starting v3.2.5)
 
 Example: `{requests_per_flush, 128}`
 
@@ -324,7 +324,7 @@ This policy retries queries in the following cases:
 
 In all other cases the error will be returned. This policy always uses the query's original consistency level.
 
-##### downgrading_consistency
+##### downgrading_consistency (Removed starting v3.2.5)
 
 This policy may attempt to retry requests with a lower consistency level. Using this policy can break consistency guarantees.
 
