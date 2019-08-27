@@ -203,6 +203,80 @@ The jitter will never cause the delay to be less than the base delay, or more th
 - `BaseDelayMs` - The base delay (in milliseconds) to use for scheduling reconnection attempts. (default: 2000)
 - `MaxDelayMs` - The maximum delay to wait between two reconnection attempts. (default: 60000)
 
+
+#### coalesce_delay (available starting v3.2.5)
+
+Example: `{coalesce_delay, 200}`
+
+Sets the amount of time, in microseconds, to wait for new requests to coalesce into a single system call.
+This should be set to a value around the latency SLA of your application's requests while
+also considering the request's roundtrip time. Larger values should be used for throughput bound workloads and
+lower values should be used for latency bound workloads.
+
+Default: 200
+
+#### request_ratio (available starting v3.2.5)
+
+Example: `{request_ratio, 50}`
+
+Sets the ratio of time spent processing new requests versus handling the I/O and processing of outstanding requests.
+The range of this setting is 1 to 100, where larger values allocate more time to processing new
+requests and smaller values allocate more time to processing outstanding requests.
+
+Default: 50
+
+#### max_schema_wait_time (available starting v3.2.5)
+
+Example: `{max_schema_wait_time, 10000}`
+
+Sets the maximum time to wait for schema agreement after a schema change is made (e.g. creating, altering, 
+dropping a table/keyspace/view/index etc).
+
+Default: 10000
+ 
+#### token_aware_routing_shuffle_replicas (available starting v3.2.5)
+
+Example: `{token_aware_routing_shuffle_replicas, true}`
+
+Configures token-aware routing to randomly shuffle replicas. This can reduce the effectiveness of server-side caching, 
+but it can better distribute load over replicas for a given partition key.
+
+Note: 
+
+Token-aware routing must be enabled for the setting to be applicable.
+
+Default: true (enabled)
+ 
+#### use_hostname_resolution (available starting v3.2.5)
+
+Example: `{use_hostname_resolution, false}`
+
+Enable/Disable retrieving hostnames for IP addresses using reverse IP lookup. This is useful for authentication 
+(Kerberos) or encryption (SSL) services that require a valid hostname for verification.
+
+Default: false (disabled).
+
+#### max_reusable_write_objects (available starting v3.2.5)
+
+Example: `{max_reusable_write_objects, 4294967295}`
+
+Sets the maximum number of "pending write" objects that will be saved for re-use for marshalling new requests. 
+These objects may hold on to a significant amount of memory and reducing the number of these objects may reduce 
+memory usage of the application. The cost of reducing the value of this setting is potentially slower marshalling of requests prior to sending.
+
+Default: Max unsigned integer value (4294967295)
+
+#### speculative_execution_policy
+
+Example: `{speculative_execution_policy, null}`
+
+Enable/disable constant speculative executions with the supplied settings.
+
+Accepted values:
+
+- `null` will disable
+- `{ConstantDelayMs, MaxSpeculativeExecutions} will enable with this settings
+
 #### connect_timeout
 
 Example: `{connect_timeout, 5000}`
