@@ -1,5 +1,12 @@
 - Add support for multiple sessions
-- Add support for pagination,
+    - https://github.com/silviucpp/erlcass/pull/36 needs review and a solution to avoid the atoms concatenation.
+
+- Add support for pagination
+    - `cass_statement_set_paging_size`
+    - `cass_statement_set_paging_state`
+    - `cass_statement_set_paging_state_token`
+    - `cass_result_paging_state_token`
+
 - Add support for sending and retrieving custom payloads to and from Cassandra
     - `cass_custom_payload_new`
     - `cass_custom_payload_free`
@@ -16,17 +23,14 @@
     - `cass_timestamp_gen_free`
 
 - Add into our metadata API the virtual flag:
-
     - `cass_keyspace_meta_is_virtual`
     - `cass_table_meta_is_virtual`
 
 - Add support for execution profiles
-
     - `cass_batch_set_execution_profile`
     - `cass_statement_set_execution_profile`
 
 - Add support for enable/disable contact points randomization
-
     - `cass_cluster_set_use_randomized_contact_points`
 
 - Add support for whitelist/blacklist hosts
