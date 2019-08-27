@@ -1,10 +1,10 @@
 - Add support for multiple sessions
 - Add support for pagination,
 - Add support for sending and retrieving custom payloads to and from Cassandra
-    -`cass_custom_payload_new`
-    -`cass_custom_payload_free`
-    -`cass_custom_payload_set_n`
-    -`cass_custom_payload_remove_n`
+    - `cass_custom_payload_new`
+    - `cass_custom_payload_free`
+    - `cass_custom_payload_set_n`
+    - `cass_custom_payload_remove_n`
 - Add support for server-side warnings
 - Add support for client-side timestamps settings
 
