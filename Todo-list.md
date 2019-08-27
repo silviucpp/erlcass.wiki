@@ -5,8 +5,15 @@
     - `cass_custom_payload_free`
     - `cass_custom_payload_set_n`
     - `cass_custom_payload_remove_n`
-- Add support for server-side warnings
+    - `cass_statement_set_custom_payload`
+    - `cass_batch_set_custom_payload`
+
 - Add support for client-side timestamps settings
+    - `cass_cluster_set_timestamp_gen`
+    - `cass_timestamp_gen_server_side_new`
+    - `cass_timestamp_gen_monotonic_new`
+    - `cass_timestamp_gen_monotonic_new_with_settings`
+    - `cass_timestamp_gen_free`
 
 - Add into our metadata API the virtual flag:
 
