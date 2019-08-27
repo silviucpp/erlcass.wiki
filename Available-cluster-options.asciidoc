@@ -198,7 +198,7 @@ The jitter will never cause the delay to be less than the base delay, or more th
 
 ##### Params:
 
-`{exponential_reconnect, {BaseDelayMs, MaxDelayMs}}`*
+`{exponential_reconnect, {BaseDelayMs, MaxDelayMs}}`
 
 - `BaseDelayMs` - The base delay (in milliseconds) to use for scheduling reconnection attempts. (default: 2000)
 - `MaxDelayMs` - The maximum delay to wait between two reconnection attempts. (default: 60000)
