@@ -118,7 +118,7 @@ Sets the size of the the fixed size queue that stores pending requests.
 
 Default: 8192
 
-#### queue_size_event (Removed starting v3.2.5)
+#### queue_size_event (Removed starting v4.x)
 
 Example: `{queue_size_event, 8192}`
 
@@ -134,7 +134,7 @@ Sets the number of connections made to each server in each IO thread.
 
 Default: 1
 
-#### max_connections_host (Removed starting v3.2.5)
+#### max_connections_host (Removed starting v4.x)
 
 Example: `{max_connections_host, 2}`
 
@@ -142,7 +142,7 @@ Sets the maximum number of connections made to each server in each IO thread.
 
 Default: 2
 
-#### reconnect_wait_time (Removed starting v3.2.5)
+#### reconnect_wait_time (Removed starting v4.x)
 
 Example: `{reconnect_wait_time, 2000}`
 
@@ -150,7 +150,7 @@ Sets the amount of time to wait before attempting to reconnect.
 
 Default: 2000 milliseconds
 
-#### max_concurrent_creation (Removed starting v3.2.5)
+#### max_concurrent_creation (Removed starting v4.x)
 
 Example: `{max_concurrent_creation, 1}`
 
@@ -159,7 +159,7 @@ Connections are created when the current connections are unable to keep up with 
 
 Default: 1
 
-#### max_requests_threshold (Removed starting v3.2.5)
+#### max_requests_threshold (Removed starting v4.x)
 
 Example: `{max_requests_threshold, 100}`
 
@@ -168,7 +168,7 @@ The number of new connections created will not exceed max_connections_host.
 
 Default: 100
 
-#### requests_per_flush (Removed starting v3.2.5)
+#### requests_per_flush (Removed starting v4.x)
 
 Example: `{requests_per_flush, 128}`
 
@@ -176,14 +176,14 @@ Sets the maximum number of requests processed by an IO worker per flush.
 
 Default: 128
 
-#### constant_reconnect (available starting v3.2.5)
+#### constant_reconnect (available starting v4.x)
 
 Example: `{constant_reconnect, 0}`
 
 Configures the cluster to use a reconnection policy that waits a constant time between each reconnection attempt.
 Time is specified in milliseconds. Use 0 to perform a reconnection immediately.
 
-#### exponential_reconnect (available starting v3.2.5)
+#### exponential_reconnect (available starting v4.x)
 
 Example: `{exponential_reconnect, {2000, 60000}}`
 
@@ -204,7 +204,7 @@ The jitter will never cause the delay to be less than the base delay, or more th
 - `MaxDelayMs` - The maximum delay to wait between two reconnection attempts. (default: 60000)
 
 
-#### coalesce_delay (available starting v3.2.5)
+#### coalesce_delay (available starting v4.x)
 
 Example: `{coalesce_delay, 200}`
 
@@ -215,7 +215,7 @@ lower values should be used for latency bound workloads.
 
 Default: 200
 
-#### request_ratio (available starting v3.2.5)
+#### request_ratio (available starting v4.x)
 
 Example: `{request_ratio, 50}`
 
@@ -225,7 +225,7 @@ requests and smaller values allocate more time to processing outstanding request
 
 Default: 50
 
-#### max_schema_wait_time (available starting v3.2.5)
+#### max_schema_wait_time (available starting v4.x)
 
 Example: `{max_schema_wait_time, 10000}`
 
@@ -234,7 +234,7 @@ dropping a table/keyspace/view/index etc).
 
 Default: 10000
  
-#### token_aware_routing_shuffle_replicas (available starting v3.2.5)
+#### token_aware_routing_shuffle_replicas (available starting v4.x)
 
 Example: `{token_aware_routing_shuffle_replicas, true}`
 
@@ -247,7 +247,7 @@ Token-aware routing must be enabled for the setting to be applicable.
 
 Default: true (enabled)
  
-#### use_hostname_resolution (available starting v3.2.5)
+#### use_hostname_resolution (available starting v4.x)
 
 Example: `{use_hostname_resolution, false}`
 
@@ -256,7 +256,7 @@ Enable/Disable retrieving hostnames for IP addresses using reverse IP lookup. Th
 
 Default: false (disabled).
 
-#### max_reusable_write_objects (available starting v3.2.5)
+#### max_reusable_write_objects (available starting v4.x)
 
 Example: `{max_reusable_write_objects, 4294967295}`
 
@@ -424,7 +424,7 @@ This policy retries queries in the following cases:
 
 In all other cases the error will be returned. This policy always uses the query's original consistency level.
 
-##### downgrading_consistency (Removed starting v3.2.5)
+##### downgrading_consistency (Removed starting v4.x)
 
 This policy may attempt to retry requests with a lower consistency level. Using this policy can break consistency guarantees.
 
