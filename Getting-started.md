@@ -33,7 +33,7 @@ su -
 ```sh
 sudo apt-add-repository ppa:linuxjedi/ppa
 sudo apt-get update
-sudo apt-get install g++ make cmake libuv-dev libssl-dev
+sudo apt-get install g++ make cmake libssl-dev libuv1-dev
 ```
 
 #### Mac OS:
