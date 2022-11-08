@@ -1,12 +1,6 @@
 - Add support for multiple sessions
     - https://github.com/silviucpp/erlcass/pull/36 needs review and a solution to avoid the atoms concatenation.
 
-- Add support for pagination
-    - `cass_statement_set_paging_size`
-    - `cass_statement_set_paging_state`
-    - `cass_statement_set_paging_state_token`
-    - `cass_result_paging_state_token`
-
 - Add support for sending and retrieving custom payloads to and from Cassandra
     - `cass_custom_payload_new`
     - `cass_custom_payload_free`
