@@ -6,6 +6,8 @@ Welcome to the ErlCass wiki!
 
 [[Data types]]
 
+[[Null bindings on prepared statements and undesired tombstone creation]]
+
 [Changelog][1]
 
 [[Todo list]]
