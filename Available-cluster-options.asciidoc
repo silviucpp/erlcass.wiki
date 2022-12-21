@@ -449,3 +449,10 @@ In order to log the retry decision of the picked policy using `info` level you c
 tuple of `{Policy::atom(), Logging :: boolean()}`. 
 
 By default the logging is turned off.
+
+#### cloud_secure_connection_bundle (erlcass > v4.0.8)
+
+Example: `{cloud_secure_connection_bundle, <<"/path/to/your/bundle.zip">>}`
+
+Sets the secure connection bundle path for processing DBaaS credentials.
+This will pre-configure a cluster using the credentials format provided by the DBaaS cloud provider.
