@@ -249,15 +249,6 @@ Note:
 Token-aware routing must be enabled for the setting to be applicable.
 
 Default: true (enabled)
- 
-#### use_hostname_resolution (available starting v4.x)
-
-Example: `{use_hostname_resolution, false}`
-
-Enable/Disable retrieving hostnames for IP addresses using reverse IP lookup. This is useful for authentication 
-(Kerberos) or encryption (SSL) services that require a valid hostname for verification.
-
-Default: false (disabled).
 
 #### max_reusable_write_objects (available starting v4.x)
 
